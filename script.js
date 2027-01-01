@@ -192,8 +192,13 @@ const estado = {
    UTILITÁRIOS
    ============================================ */
 function formatarPreco(preco) {
-    return preco.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+  return value.toLocaleString('pt-AO', {
+    style: 'currency',
+    currency: 'AOA',
+    maximumFractionDigits: 0,
+  });
 }
+
 function extrairFaixaPreco(faixa) {
     if (!faixa) return [0, Infinity];
     if (faixa.endsWith('+')) return [parseInt(faixa), Infinity];
