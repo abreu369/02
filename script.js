@@ -192,11 +192,13 @@ const estado = {
    UTILITÁRIOS
    ============================================ */
 function formatarPreco(preco) {
-  return value.toLocaleString('pt-AO', {
-    style: 'currency',
-    currency: 'AOA',
-    maximumFractionDigits: 0,
-  });
+  // return value.toLocaleString('pt-AO', {
+  //   style: 'currency',
+  //   currency: 'AOA',
+  //   maximumFractionDigits: 0,
+  // });
+  const number = value.toLocaleString('pt-AO', { maximumFractionDigits: 0 });
+  return `${number} Kz`;
 }
 
 function extrairFaixaPreco(faixa) {
