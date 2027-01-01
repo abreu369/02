@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Os Investidores - Especialistas em imóveis residenciais, terrenos e comerciais. Mais de 100 opções.">
+    <meta name="keywords" content="imóveis, casas, apartamentos, terrenos, comercial, investimento imobiliário">
+    <meta name="author" content="Os Investidores">
+    
+    <meta property="og:title" content="Os Investidores - Imóveis de Alto Padrão">
+    <meta property="og:description" content="Encontre os melhores imóveis residenciais, terrenos e comerciais.">
+    <meta property="og:image" content="logo.png">
+    <meta property="og:type" content="website">
+    
+    <title>Os Investidores | Mais de 100 Imóveis à Venda</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo" aria-label="Os Investidores - Página inicial">
+                <img src="logo.png" alt="Logo Os Investidores" class="logo-img">
+            </a>
+            
+            <nav class="nav" id="nav" aria-label="Navegação principal">
+                <ul class="nav-list">
+                    <li><a href="#inicio" class="nav-link active">Início</a></li>
+                    <li><a href="#imoveis" class="nav-link">Imóveis</a></li>
+                    <li><a href="#diferenciais" class="nav-link">Sobre</a></li>
+                    <li><a href="#contato" class="nav-link">Contato</a></li>
+                </ul>
+            </nav>
+            
+            <a href="#contato" class="btn btn-primary cta-header">
+                <i class="fas fa-phone"></i> Fale com um corretor
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+                <span class="hamburger"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1 id="hero-title" class="hero-title">
+                Encontre o imóvel <span class="text-gold">perfeito</span> para o seu investimento
+            </h1>
+            <p class="hero-subtitle">
+                Mais de <strong>100 imóveis</strong> selecionados: apartamentos, casas, terrenos e comerciais com as melhores condições do mercado.
+            </p>
+            
+            <form class="search-bar" id="searchBar" role="search" aria-label="Busca de imóveis">
+                <div class="search-field">
+                    <label for="tipoImovel"><i class="fas fa-home"></i> Tipo</label>
+                    <select id="tipoImovel" name="tipo">
+                        <option value="">Todos os tipos</option>
+                        <option value="apartamento">Apartamento</option>
+                        <option value="casa">Casa</option>
+                        <option value="terreno">Terreno</option>
+                        <option value="comercial">Comercial</option>
+                    </select>
+                </div>
+                
+                <div class="search-field">
+                    <label for="cidade"><i class="fas fa-map-marker-alt"></i> Cidade</label>
+                    <input type="text" id="cidade" name="cidade" placeholder="Digite a cidade" list="cidadesList">
+                    <datalist id="cidadesList"></datalist>
+                </div>
+                
+                <div class="search-field">
+                    <label for="preco"><i class="fas fa-tag"></i> Faixa de preço</label>
+                    <select id="preco" name="preco">
+                        <option value="">Qualquer preço</option>
+                        <option value="0-300000">Até R$ 300.000</option>
+                        <option value="300000-600000">R$ 300.000 - R$ 600.000</option>
+                        <option value="600000-1000000">R$ 600.000 - R$ 1.000.000</option>
+                        <option value="1000000-2000000">R$ 1.000.000 - R$ 2.000.000</option>
+                        <option value="2000000+">Acima de R$ 2.000.000</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-search">
+                    <i class="fas fa-search"></i> Buscar
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ============ IMÓVEIS ============ -->
+    <section class="section" id="imoveis" aria-labelledby="imoveis-title">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Catálogo Completo</span>
+                <h2 id="imoveis-title" class="section-title">Nossos Imóveis</h2>
+                <p class="section-subtitle">Explore nossa carteira com mais de 100 opções selecionadas</p>
+            </div>
+            
+            <div class="filters" role="tablist" aria-label="Filtros de categoria">
+                <button class="filter-btn active" data-filter="todos" role="tab" aria-selected="true">
+                    Todos <span class="filter-count" data-count="todos"></span>
+                </button>
+                <button class="filter-btn" data-filter="apartamento" role="tab" aria-selected="false">
+                    Apartamentos <span class="filter-count" data-count="apartamento"></span>
+                </button>
+                <button class="filter-btn" data-filter="casa" role="tab" aria-selected="false">
+                    Casas <span class="filter-count" data-count="casa"></span>
+                </button>
+                <button class="filter-btn" data-filter="terreno" role="tab" aria-selected="false">
+                    Terrenos <span class="filter-count" data-count="terreno"></span>
+                </button>
+                <button class="filter-btn" data-filter="comercial" role="tab" aria-selected="false">
+                    Comercial <span class="filter-count" data-count="comercial"></span>
+                </button>
+            </div>
+            
+            <div class="results-bar">
+                <p class="results-info" id="resultsInfo">Mostrando <strong>0</strong> de <strong>0</strong> imóveis</p>
+                <div class="results-controls">
+                    <label for="itensPorPagina"><i class="fas fa-list"></i> Itens por página:</label>
+                    <select id="itensPorPagina">
+                        <option value="12">12</option>
+                        <option value="24" selected>24</option>
+                        <option value="48">48</option>
+                        <option value="96">96</option>
+                    </select>
+                    
+                    <label for="ordenacao"><i class="fas fa-sort"></i> Ordenar por:</label>
+                    <select id="ordenacao">
+                        <option value="relevancia">Relevância</option>
+                        <option value="preco-menor">Menor preço</option>
+                        <option value="preco-maior">Maior preço</option>
+                        <option value="area-maior">Maior área</option>
+                        <option value="mais-recentes">Mais recentes</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="imoveis-grid" id="imoveisGrid"></div>
+            
+            <div class="pagination-wrapper" id="paginationWrapper">
+                <nav class="pagination" id="pagination" aria-label="Paginação de imóveis"></nav>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ DIFERENCIAIS ============ -->
+    <section class="section section-dark" id="diferenciais" aria-labelledby="diferenciais-title">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Diferenciais</span>
+                <h2 id="diferenciais-title" class="section-title text-gold">Por que escolher-nos</h2>
+                <p class="section-subtitle">Somos referência no mercado imobiliário há mais de 15 anos</p>
+            </div>
+            
+            <div class="diferenciais-grid">
+                <div class="diferencial-card">
+                    <div class="diferencial-icon"><i class="fas fa-shield-alt"></i></div>
+                    <h3>Segurança Jurídica</h3>
+                    <p>Todos os imóveis passam por rigorosa análise documental antes da comercialização.</p>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon"><i class="fas fa-handshake"></i></div>
+                    <h3>Atendimento Personalizado</h3>
+                    <p>Corretores especializados prontos para entender suas necessidades e expectativas.</p>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Melhor Investimento</h3>
+                    <p>Oportunidades selecionadas com alto potencial de valorização e rentabilidade.</p>
+                </div>
+                <div class="diferencial-card">
+                    <div class="diferencial-icon"><i class="fas fa-clock"></i></div>
+                    <h3>Agilidade no Processo</h3>
+                    <p>Financiamento e documentação descomplicados para você fechar negócio rapidamente.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ DEPOIMENTOS ============ -->
+    <section class="section" aria-labelledby="depoimentos-title">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Depoimentos</span>
+                <h2 id="depoimentos-title" class="section-title">O que nossos clientes dizem</h2>
+            </div>
+            
+            <div class="carousel" id="carousel">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Atendimento excepcional! Encontrei o apartamento dos meus sonhos em menos de um mês."</p>
+                        <div class="testimonial-author"><strong>Maria Silva</strong><span>Compradora - São Paulo</span></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Profissionalismo e transparência do início ao fim. Recomendo a todos os investidores."</p>
+                        <div class="testimonial-author"><strong>João Pereira</strong><span>Investidor - Rio de Janeiro</span></div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                        <p>"Equipe extremamente competente. Me ajudaram a encontrar o terreno perfeito para minha construtora."</p>
+                        <div class="testimonial-author"><strong>Ana Costa</strong><span>Empresária - Belo Horizonte</span></div>
+                    </div>
+                </div>
+                <button class="carousel-btn prev" id="prevBtn" aria-label="Depoimento anterior"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-btn next" id="nextBtn" aria-label="Próximo depoimento"><i class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CONTATO ============ -->
+    <section class="section section-dark" id="contato" aria-labelledby="contato-title">
+        <div class="container">
+            <div class="contato-grid">
+                <div class="contato-info">
+                    <span class="section-tag">Contato</span>
+                    <h2 id="contato-title" class="section-title text-gold">Fale com um corretor</h2>
+                    <p>Estamos prontos para ajudar você a encontrar o imóvel ideal. Entre em contato agora mesmo.</p>
+                    <div class="info-item"><i class="fas fa-phone"></i><div><strong>Telefone</strong><span>(11) 99999-9999</span></div></div>
+                    <div class="info-item"><i class="fas fa-envelope"></i><div><strong>E-mail</strong><span>contato@osinvestidores.com.br</span></div></div>
+                    <div class="info-item"><i class="fas fa-map-marker-alt"></i><div><strong>Endereço</strong><span>Av. Paulista, 1000 - São Paulo/SP</span></div></div>
+                </div>
+                
+                <form class="contato-form" id="contatoForm" novalidate>
+                    <div class="form-group">
+                        <label for="nome">Nome completo *</label>
+                        <input type="text" id="nome" name="nome" required>
+                        <span class="error-msg" id="nomeError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" required>
+                        <span class="error-msg" id="emailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">Telefone *</label>
+                        <input type="tel" id="telefone" name="telefone" required placeholder="(00) 00000-0000">
+                        <span class="error-msg" id="telefoneError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="mensagem">Mensagem *</label>
+                        <textarea id="mensagem" name="mensagem" rows="5" required></textarea>
+                        <span class="error-msg" id="mensagemError"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full">
+                        <i class="fas fa-paper-plane"></i> Enviar mensagem
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <img src="logo.png" alt="Logo Os Investidores" class="footer-logo">
+                    <p>Especialistas em imóveis residenciais, terrenos e comerciais. Seu investimento seguro começa aqui.</p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Links Úteis</h4>
+                    <ul>
+                        <li><a href="#inicio">Início</a></li>
+                        <li><a href="#imoveis">Imóveis</a></li>
+                        <li><a href="#diferenciais">Sobre nós</a></li>
+                        <li><a href="#contato">Contato</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Categorias</h4>
+                    <ul>
+                        <li><a href="#" data-cat="apartamento">Apartamentos</a></li>
+                        <li><a href="#" data-cat="casa">Casas</a></li>
+                        <li><a href="#" data-cat="terreno">Terrenos</a></li>
+                        <li><a href="#" data-cat="comercial">Comercial</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contato</h4>
+                    <ul class="contato-list">
+                        <li><i class="fas fa-phone"></i> (11) 99999-9999</li>
+                        <li><i class="fas fa-envelope"></i> contato@osinvestidores.com.br</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. Paulista, 1000 - SP</li>
+                    </ul>
+                    <p class="creci">CRECI: 12345-J</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2027 Os Investidores. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ MODAL DE VÍDEO ============ -->
+    <div class="video-modal" id="videoModal" aria-hidden="true" role="dialog" aria-label="Tour virtual do imóvel">
+        <div class="video-modal-content">
+            <button class="video-modal-close" id="videoModalClose" aria-label="Fechar vídeo">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="video-modal-body" id="videoModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ============ WHATSAPP FLUTUANTE ============ -->
+    <a href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20mais%20informações%20sobre%20os%20imóveis." 
+       class="whatsapp-float" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
